@@ -1,0 +1,65 @@
+<!-- CONTENEDOR PRINCIPAL -->
+<section class="register-container">
+  <div class="register-box">
+
+    <h2>Crear Cuenta</h2>
+
+    <form>
+
+      <!-- Nombre -->
+      <div class="input-group">
+        <label>Nombre</label>
+        <input type="text" placeholder="Tu nombre" required>
+      </div>
+
+      <!-- Apellidos -->
+      <div class="input-group">
+        <label>Apellidos</label>
+        <input type="text" placeholder="Tus apellidos" required>
+      </div>
+
+      <!-- Correo -->
+      <div class="input-group">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="ejemplo@gmail.com" required>
+      </div>
+
+      <!-- Teléfono -->
+      <div class="input-group">
+        <label>Teléfono</label>
+        <input type="tel" placeholder="644 123 4567" required>
+      </div>
+
+      <!-- Contraseña -->
+      <div class="input-group">
+        <label>Contraseña</label>
+        <input type="password" placeholder="Crea una contraseña" required>
+      </div>
+
+      <!-- Confirmar contraseña -->
+      <div class="input-group">
+        <label>Confirmar contraseña</label>
+        <input type="password" placeholder="Repite la contraseña" required>
+      </div>
+
+      <!-- Términos -->
+      <div class="terms">
+        <input type="checkbox" required>
+        <span>Acepto términos y condiciones</span>
+      </div>
+
+      <!-- Botón -->
+      <button type="submit" class="register-button">
+        Crear Cuenta
+      </button>
+
+    </form>
+
+    <!-- Link login -->
+    <p class="login-link">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login">Inicia sesión</a>
+    </p>
+
+  </div>
+</section>

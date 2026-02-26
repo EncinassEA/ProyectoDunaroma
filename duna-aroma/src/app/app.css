@@ -1,0 +1,13 @@
+/* Header fijo */
+
+.header {
+ position: fixed; /* Fija el header en la parte superior */
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* Asegura que esté encima de otros elementos */
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: black;
+  color: white;
+}
