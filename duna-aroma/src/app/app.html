@@ -1,11 +1,35 @@
-<!-- HEADER -->
 <header class="header">
 
-  <a routerLink="/">DUNAroma</a>
+  <!-- Logo -->
+  <a routerLink="/" class="logo">DUNAroma</a>
+
+  <!-- Menú principal -->
   <nav class="nav">
-  <a routerLink="/login">Cuenta</a>
+
+    <!-- Dropdown Género -->
+    <div class="dropdown">
+      <a class="menu-item">Género</a>
+      <div class="dropdown-content">
+        <a routerLink="/genero/dama">Dama</a>
+        <a routerLink="/genero/caballero">Caballero</a>
+        <a routerLink="/genero/infantil">Infantiles</a>
+      </div>
+    </div>
+
+    <a routerLink="/novedades" class="menu-item">Novedades</a>
+    <a routerLink="/ofertas" class="menu-item">Ofertas</a>
+    <a routerLink="/crear-perfume" class="menu-item">Crea tu perfume</a>
+    <a routerLink="/login" class="menu-item">Cuenta</a>
 
   </nav>
+
+  <!-- Acciones derecha -->
+  <div class="acciones">
+    <input type="text" placeholder="Buscar..." class="buscador">
+    <button class="icono">❤️</button>
+    <button class="icono">🛒</button>
+  </div>
+
 </header>
 
-<router-outlet />
+<router-outlet></router-outlet>

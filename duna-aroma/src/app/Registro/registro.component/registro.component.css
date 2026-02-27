@@ -1,49 +1,63 @@
-/* Contenedor centrado */
+/* Fuente global */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
+
+/* Fondo azul degradado elegante */
 .register-container {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: #f5f5f5;
+  padding: 20px;
+  background: linear-gradient(135deg, #0A1F44, #123D8C);
 }
 
 /* Caja principal */
 .register-box {
   background: white;
-  padding: 40px;
-  border-radius: 12px;
-  width: 350px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  padding: 45px 40px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.6s ease-in-out;
 }
 
 .register-box h2 {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
   font-weight: 600;
+  color: #0A1F44;
 }
 
 /* Inputs */
 .input-group {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .input-group label {
   display: block;
   margin-bottom: 6px;
   font-size: 14px;
+  font-weight: 500;
+  color: #333;
 }
 
 .input-group input {
   width: 100%;
-  padding: 10px;
-  border-radius: 6px;
-  border: 1px solid #ddd;
-  outline: none;
-  transition: 0.3s;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.3s ease;
 }
 
 .input-group input:focus {
-  border-color: black;
+  border-color: #123D8C;
+  box-shadow: 0 0 0 3px rgba(18, 61, 140, 0.2);
+  outline: none;
 }
 
 /* Términos */
@@ -51,36 +65,71 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
   font-size: 13px;
+  color: #444;
+}
+
+.terms input {
+  accent-color: #0A1F44;
 }
 
 /* Botón */
 .register-button {
   width: 100%;
-  padding: 12px;
-  background: black;
+  padding: 14px;
+  background: #0A1F44;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  transition: 0.3s;
-  font-weight: 500;
+  transition: 0.3s ease;
 }
 
 .register-button:hover {
-  background: #333;
+  background: #123D8C;
+  transform: translateY(-2px);
 }
 
 /* Link login */
 .login-link {
   text-align: center;
-  margin-top: 15px;
+  margin-top: 25px;
   font-size: 14px;
+  color: #444;
 }
 
 .login-link a {
-  color: black;
+  color: #0A1F44;
+  font-weight: 600;
   text-decoration: none;
-  font-weight: 500;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .register-box {
+    padding: 30px 25px;
+  }
+
+  .register-box h2 {
+    font-size: 22px;
+  }
 }
