@@ -1,0 +1,187 @@
+/* ===== Fondo general ===== */
+body {
+  background: #020f18; /* azul profundo, igual que encabezado */
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  color: #051d2e;
+}
+
+/* ===== Contenedor del panel ===== */
+.admin-container {
+  background: #f5f5f5; /* blanco suave */
+  padding: 50px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #102b3f;
+  max-width: 1000px;
+  margin: 50px auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Encabezado ===== */
+.admin-container h1 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 35px;
+  color: #102b3f; /* azul profundo */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* ===== Botón agregar ===== */
+.btn-agregar {
+  background: #d4af37; /* dorado */
+  color: #102b3f;
+  font-weight: bold;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 25px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-agregar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ===== Tabla de productos ===== */
+.tabla-productos {
+  background: #f5f5f5;
+  border: 2px solid #c2a878; /* arena/tierra */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid #c2a878;
+  transition: background 0.2s;
+}
+
+.fila:hover {
+  background: #e8e2d6;
+}
+
+.fila.encabezado {
+  font-weight: bold;
+  background: #102b3f; /* azul profundo */
+  color: #f5f5f5;
+}
+
+.fila:last-child {
+  border-bottom: none;
+}
+
+/* Acciones de botones dentro de la tabla */
+.fila span.acciones button {
+  margin-left: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.fila span.acciones button:first-child {
+  background: #d4af37; /* dorado */
+  color: #102b3f;
+}
+
+.fila span.acciones button:first-child:hover {
+  transform: scale(1.05);
+}
+
+.fila span.acciones button:last-child {
+  background: #102b3f; /* azul profundo */
+  color: #f5f5f5;
+}
+
+.fila span.acciones button:last-child:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Formulario de producto ===== */
+.formulario-producto-card {
+  background: #f5f5f5;
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 25px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.formulario-producto-card h2 {
+  color: #102b3f;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+}
+
+.campos-formulario label {
+  display: block;
+  margin-bottom: 12px;
+  color: #0b1d2a;
+}
+
+.campos-formulario input,
+.campos-formulario select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #c2a878;
+  margin-top: 4px;
+  font-size: 1rem;
+}
+
+/* ===== Imágenes dentro del formulario ===== */
+.imagenes-formulario {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.imagenes-formulario img {
+  max-width: 80px;
+  max-height: 80px;
+  border: 2px solid #c2a878;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* ===== Botones del formulario ===== */
+.botones-formulario {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.botones-formulario button {
+  flex: 1;
+  padding: 12px 0;
+  border-radius: 6px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.botones-formulario button:first-child {
+  background: #d4af37;
+  color: #102b3f;
+}
+
+.botones-formulario button:last-child {
+  background: #102b3f;
+  color: #f5f5f5;
+}
+
+.botones-formulario button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}

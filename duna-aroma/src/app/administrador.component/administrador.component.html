@@ -1,0 +1,88 @@
+<div class="admin-container">
+    <h1>Panel de Administración</h1>
+
+    <!-- Botón para abrir formulario -->
+    <button class="btn-agregar" (click)="abrirFormularioNuevo()">
+        ➕ Agregar Perfume
+    </button>
+
+    <!-- Tabla de productos -->
+    <div class="tabla-productos">
+        <div class="fila encabezado">
+            <span>Nombre</span>
+            <span>Precio</span>
+            <span>Stock</span>
+            <span>Acciones</span>
+        </div>
+
+        <div class="fila" *ngFor="let p of productos">
+            <span>
+                <img *ngIf="p.img1" [src]="p.img1" alt="Imagen producto" width="50" />
+                {{ p.nombre }}
+            </span>
+            <span>${{ p.precio }}</span>
+            <span>{{ p.stock }}</span>
+            <span class="acciones">
+                <button (click)="editarProducto(p)">✏️ Editar</button>
+                <button (click)="eliminarProducto(p.id)">🗑 Eliminar</button>
+            </span>
+        </div>
+
+        <!-- Formulario de agregar/editar producto -->
+        <div class="formulario-producto-card" *ngIf="mostrarFormulario">
+            <h2>{{ productoActual?.id === 0 ? 'Nuevo Producto' : 'Editar Producto' }}</h2>
+
+            <div class="campos-formulario">
+                <label>Nombre:
+                    <input [(ngModel)]="productoActual!.nombre" placeholder="Nombre del perfume" />
+                </label>
+                <label>Precio:
+                    <input type="number" [(ngModel)]="productoActual!.precio" placeholder="0" />
+                </label>
+                <label>Stock:
+                    <input type="number" [(ngModel)]="productoActual!.stock" placeholder="0" />
+                </label>
+
+                <label>Género:
+                    <select [(ngModel)]="productoActual!.genero">
+                        <option>Hombre</option>
+                        <option>Mujer</option>
+                        <option>Unisex</option>
+                    </select>
+                </label>
+
+                <label>Familia:
+                    <select [(ngModel)]="productoActual!.familia">
+                        <option>Cálido</option>
+                        <option>Fresco</option>
+                        <option>Frutal</option>
+                        <option>Amaderado</option>
+                    </select>
+                </label>
+
+                <label><input type="checkbox" [(ngModel)]="productoActual!.esNuevo" /> Nuevo</label>
+                <label><input type="checkbox" [(ngModel)]="productoActual!.enOferta" /> Oferta</label>
+            </div>
+
+            <div class="imagenes-formulario">
+                <label *ngFor="let i of [0,1]; let idx = index">
+                    Imagen {{ idx + 1 }}:
+                    <input type="file" (change)="onImagenSeleccionada($event, idx)" accept=".jpg,.png" />
+
+                    <!-- Preview temporal si seleccionaste un file -->
+                    <img *ngIf="imagenesSeleccionadas[idx]" [src]="getImagenURL(imagenesSeleccionadas[idx])"
+                        alt="Imagen temporal" width="100" />
+
+                    <!-- Preview definitivo de Firebase si ya existe URL en el producto -->
+                    <img *ngIf="productoActual && !imagenesSeleccionadas[idx] && (idx === 0 ? productoActual.img1 : productoActual.img2)"
+                        [src]="idx === 0 ? productoActual.img1 : productoActual.img2" alt="Imagen guardada"
+                        width="100" />
+                </label>
+            </div>
+
+            <div class="botones-formulario">
+                <button (click)="guardarProducto()">Guardar</button>
+                <button (click)="cancelar()">Cancelar</button>
+            </div>
+        </div>
+    </div>

@@ -1,19 +1,6 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DUNAroma | Perfumes Exclusivos</title>
-
-</head>
-
-<body>
-
-<!-- ===== HERO / PORTADA ===== -->
+<!-- ===== HERO ===== -->
 <section class="hero">
   <div class="overlay">
-
-    
     <p>Fragancias que nacen del viento y la arena.</p>
   </div>
 </section>
@@ -23,87 +10,62 @@
   <h2>Perfumes</h2>
 
   <div class="grid-productos">
+    <div class="producto" *ngFor="let p of productos">
+      <div class="img-container">
+        <img [src]="p.img1" alt="{{p.nombre}}" class="img1">
+        <img [src]="p.img2" alt="{{p.nombre}}" class="img2">
 
-    <!-- VIP BLACK -->
-    <div class="producto">
-      <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="VIP Black">
-      <h3>VIP Black</h3>
-      <p>$2,499 MXN</p>
-    </div>
+        <button class="vista-rapida" (click)="abrirModal(p)">
+          Vista rápida
+        </button>
+      </div>
 
-    <!-- VALENTINO -->
-    <div class="producto">
-      <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539" alt="Valentino">
-      <h3>Valentino</h3>
-      <p>$2,199 MXN</p>
+      <h3>
+        <a [href]="p.link || '#'" target="_blank">{{p.nombre}}</a>
+      </h3>
+      <p>${{p.precio}}</p>
     </div>
-
-    <!-- Repetimos alternando -->
-    <div class="producto">
-      <img src="https://imgs.search.brave.com/FM8t_l2Mh_koStGQv2gs53xRhPJxaVnyNmsGw11IhNE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pMS5w/ZXJmdW1lc2NsdWIu/Y29tL21lZGlhLzE2/NjIyMi5qcGc" alt="VIP Black">
-      <h3>VIP Black</h3>
-      <p>$2,499 MXN</p>
-    </div>
-
-    <div class="producto">
-      <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539" alt="Valentino">
-      <h3>Valentino</h3>
-      <p>$2,199 MXN</p>
-    </div>
-
-     <div class="producto">
-      <img src="https://imgs.search.brave.com/FM8t_l2Mh_koStGQv2gs53xRhPJxaVnyNmsGw11IhNE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pMS5w/ZXJmdW1lc2NsdWIu/Y29tL21lZGlhLzE2/NjIyMi5qcGc" alt="VIP Black">
-      <h3>Versace</h3>
-      <p>$2,499 MXN</p>
-    </div>
-
-    <div class="producto">
-      <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539" alt="Valentino">
-      <h3>Valentino</h3>
-      <p>$2,199 MXN</p>
-    </div>
- <div class="producto">
-      <img src="https://imgs.search.brave.com/FM8t_l2Mh_koStGQv2gs53xRhPJxaVnyNmsGw11IhNE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pMS5w/ZXJmdW1lc2NsdWIu/Y29tL21lZGlhLzE2/NjIyMi5qcGc" alt="VIP Black">
-      <h3>VIP Black</h3>
-      <p>$2,499 MXN</p>
-    </div>
-
-    <div class="producto">
-      <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539" alt="Valentino">
-      <h3>Valentino</h3>
-      <p>$2,199 MXN</p>
-    </div>
-
-   <div class="producto">
-      <img src="https://imgs.search.brave.com/FM8t_l2Mh_koStGQv2gs53xRhPJxaVnyNmsGw11IhNE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pMS5w/ZXJmdW1lc2NsdWIu/Y29tL21lZGlhLzE2/NjIyMi5qcGc" alt="VIP Black">
-      <h3>VIP Black</h3>
-      <p>$2,499 MXN</p>
-    </div>
-
-    <div class="producto">
-      <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539" alt="Valentino">
-      <h3>Valentino</h3>
-      <p>$2,199 MXN</p>
-    </div>
-
-    <div class="producto">
-      <img src="https://imgs.search.brave.com/FM8t_l2Mh_koStGQv2gs53xRhPJxaVnyNmsGw11IhNE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pMS5w/ZXJmdW1lc2NsdWIu/Y29tL21lZGlhLzE2/NjIyMi5qcGc" alt="VIP Black">
-      <h3>VIP Black</h3>
-      <p>$2,499 MXN</p>
-    </div>
-
-    <div class="producto">
-      <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539" alt="Valentino">
-      <h3>Valentino</h3>
-      <p>$2,199 MXN</p>
-    </div>
-
   </div>
 </section>
 
+<!-- ===== FOOTER ===== -->
 <footer class="footer">
   © 2026 DUNAroma - Inspirado en la esencia del desierto
 </footer>
 
-</body>
-</html>
+<!-- ===== MODAL ===== -->
+<div class="modal" *ngIf="modalAbierto && productoSeleccionado">
+  <div class="modal-content">
+    <span class="cerrar" (click)="cerrarModal()">&times;</span>
+    <div class="modal-grid">
+      <div class="modal-imagenes">
+        <img [src]="imagenSeleccionada" class="imagen-principal">
+        <div class="miniaturas">
+          <img [src]="productoSeleccionado.img1" 
+               (click)="cambiarImagen(productoSeleccionado.img1)" 
+               alt="Miniatura 1">
+          <img [src]="productoSeleccionado.img2" 
+               (click)="cambiarImagen(productoSeleccionado.img2)" 
+               alt="Miniatura 2">
+        </div>
+      </div>
+
+      <div class="modal-info">
+        <h2>{{productoSeleccionado.nombre}}</h2>
+        <p class="precio">${{productoSeleccionado.precio}}</p>
+        <p><strong>Tipo:</strong> Eau de Parfum</p>
+        <p><strong>Notas:</strong> Cítrico, Frutal, Fresco</p>
+        <p><strong>Ocasión:</strong> Uso diario / Noche</p>
+        <p><strong>Contenido:</strong> 100ml</p>
+
+        <div class="cantidad">
+          <label>Cantidad:</label>
+          <input type="number" [(ngModel)]="cantidad" min="1">
+        </div>
+
+        <button class="btn-carrito">Agregar al carrito</button>
+        <button class="btn-favorito">❤ Agregar a favoritos</button>
+      </div>
+    </div>
+  </div>
+</div>
