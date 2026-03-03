@@ -1,19 +1,17 @@
-<!-- ===== HERO ===== -->
 <section class="hero">
   <div class="overlay">
     <p>Fragancias que nacen del viento y la arena.</p>
   </div>
 </section>
 
-<!-- ===== PRODUCTOS ===== -->
 <section class="productos">
   <h2>Perfumes</h2>
 
   <div class="grid-productos">
     <div class="producto" *ngFor="let p of productos">
       <div class="img-container">
-        <img [src]="p.img1" alt="{{p.nombre}}" class="img1">
-        <img [src]="p.img2" alt="{{p.nombre}}" class="img2">
+        <img [src]="p.img1 || 'assets/img/placeholder.png'" [alt]="p.nombre" class="img1">
+        <img [src]="p.img2 || p.img1" [alt]="p.nombre" class="img2">
 
         <button class="vista-rapida" (click)="abrirModal(p)">
           Vista rápida
@@ -23,44 +21,52 @@
       <h3>
         <a [href]="p.link || '#'" target="_blank">{{p.nombre}}</a>
       </h3>
-      <p>${{p.precio}}</p>
+      <p class="precio-card">${{p.precio}}</p>
     </div>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
 <footer class="footer">
   © 2026 DUNAroma - Inspirado en la esencia del desierto
 </footer>
 
-<!-- ===== MODAL ===== -->
 <div class="modal" *ngIf="modalAbierto && productoSeleccionado">
   <div class="modal-content">
     <span class="cerrar" (click)="cerrarModal()">&times;</span>
+    
     <div class="modal-grid">
       <div class="modal-imagenes">
-        <img [src]="imagenSeleccionada" class="imagen-principal">
+        <img [src]="imagenSeleccionada" class="imagen-principal" alt="Imagen principal">
+        
         <div class="miniaturas">
           <img [src]="productoSeleccionado.img1" 
                (click)="cambiarImagen(productoSeleccionado.img1)" 
+               [class.active]="imagenSeleccionada === productoSeleccionado.img1"
                alt="Miniatura 1">
-          <img [src]="productoSeleccionado.img2" 
+          
+          <img *ngIf="productoSeleccionado.img2"
+               [src]="productoSeleccionado.img2" 
                (click)="cambiarImagen(productoSeleccionado.img2)" 
+               [class.active]="imagenSeleccionada === productoSeleccionado.img2"
                alt="Miniatura 2">
         </div>
       </div>
 
       <div class="modal-info">
         <h2>{{productoSeleccionado.nombre}}</h2>
-        <p class="precio">${{productoSeleccionado.precio}}</p>
-        <p><strong>Tipo:</strong> Eau de Parfum</p>
-        <p><strong>Notas:</strong> Cítrico, Frutal, Fresco</p>
-        <p><strong>Ocasión:</strong> Uso diario / Noche</p>
-        <p><strong>Contenido:</strong> 100ml</p>
+        <p class="precio-modal">${{productoSeleccionado.precio}}</p>
+        
+        <div class="detalles">
+          <p><strong>Familia:</strong> {{productoSeleccionado.familia}}</p>
+          <p><strong>Género:</strong> {{productoSeleccionado.genero}}</p>
+          <p><strong>Tipo:</strong> {{productoSeleccionado.tipo || 'Eau de Parfum'}}</p>
+          <p><strong>Contenido:</strong> {{productoSeleccionado.contenido || '100'}}ml</p>
+          <p><strong>Stock disponible:</strong> {{productoSeleccionado.stock}} unidades</p>
+        </div>
 
         <div class="cantidad">
           <label>Cantidad:</label>
-          <input type="number" [(ngModel)]="cantidad" min="1">
+          <input type="number" [(ngModel)]="cantidad" min="1" [max]="productoSeleccionado.stock">
         </div>
 
         <button class="btn-carrito">Agregar al carrito</button>

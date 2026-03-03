@@ -28,23 +28,24 @@ export class AdministradorComponent {
     this.productos = this.productoService.obtenerProductos();
   }
 
-  abrirFormularioNuevo() {
-    this.productoActual = {
-      id: 0,
-      nombre: '',
-      precio: 0,
-      genero: 'Hombre',
-      familia: 'Cálido',
-      esNuevo: false,
-      enOferta: false,
-      stock: 0,
-      img1: '',
-      img2: ''
-    };
-    this.imagenesSeleccionadas = [];
-    this.mostrarFormulario = true;
-  }
-
+ abrirFormularioNuevo() {
+  this.productoActual = {
+    id: 0,
+    nombre: '',
+    precio: 0,
+    genero: 'Hombre',
+    familia: 'Cálido',
+    tipo: 'Eau de Parfum',
+    contenido: 100, // <--- Verifica que sea minúscula
+    esNuevo: false, // <--- SOLO UNA VEZ
+    enOferta: false,
+    stock: 0,
+    img1: '',
+    img2: ''
+  };
+  this.imagenesSeleccionadas = [];
+  this.mostrarFormulario = true;
+}
   cancelar() {
     this.mostrarFormulario = false;
     this.productoActual = null;

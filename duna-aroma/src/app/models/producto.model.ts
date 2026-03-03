@@ -7,7 +7,9 @@ export interface Producto {
   esNuevo: boolean;
   enOferta: boolean;
   stock: number;
-   img1: string;
-img2: string;
-link?: string;// link al que quieres ir
+  img1: string;
+  img2: string;
+  link?: string;
+  tipo?: string;      // Asegúrate de que esté
+  contenido?: number; // Cambiamos mililitros por contenido
 }

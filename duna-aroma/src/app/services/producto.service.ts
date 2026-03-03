@@ -2,44 +2,95 @@ import { Injectable } from '@angular/core';
 import { Producto } from '../models/producto.model';
 import { BehaviorSubject } from 'rxjs';
 
-// Importamos Storage de Firebase
-import { ref, uploadString, getDownloadURL } from 'firebase/storage';
-import { storage } from '../app'; // <-- desde tu app.ts exportaste storage
-
 @Injectable({
   providedIn: 'root'
 })
 export class ProductoService {
-  private productos: Producto[] = [
-    { id: 1, nombre: 'VIP Black', precio: 2499, genero: 'Hombre', familia: 'Amaderado', esNuevo: true, enOferta: false, stock: 25, img1: '', img2: '' },
-    { id: 2, nombre: 'VIP Gold', precio: 2799, genero: 'Mujer', familia: 'Cálido', esNuevo: false, enOferta: true, stock: 10, img1: '', img2: '' }
+  // Lista inicial de respaldo
+ private productosIniciales: Producto[] = [
+  { 
+    id: 1, 
+    nombre: 'Perfume Desert Wind', 
+    precio: 1200, 
+    genero: 'Hombre', 
+    familia: 'Fresco',
+    tipo: 'Eau de Parfum',
+    contenido: 100, 
+    esNuevo: true, 
+    enOferta: false, 
+    stock: 10, 
+    // CORRECCIÓN: Aquí puse el link directo de tu imagen para que ya no salga rota
+    img1: 'https://i.postimg.cc/J7FjDCZP/VIP.png', 
+    img2: 'https://i.postimg.cc/Y0Y6dd54/D-NQ-NP-664434-MLA92795437653-092025-O.webp' 
+   
+  },
+    {
+    id: 2,
+    nombre: 'Mi perfume nuevo de prueba', // El que creaste
+    precio: 1500,
+    genero: 'Mujer',
+    familia: 'Amaderado',
+    tipo: 'Eau de Parfum',
+    contenido: 100,
+    esNuevo: false,
+    enOferta: true,
+    stock: 5,
+    // Usamos el mismo Enlace Directo para img1 e img2 para probar
+    img1: 'https://i.postimg.cc/J7FjDCZP/VIP.png', // <--- Enlace Directo CORREGIDO
+    img2: 'https://i.postimg.cc/J7FjDCZP/VIP.png' // <--- Enlace Directo CORREGIDO
+  }
   ];
 
-  private productosSubject = new BehaviorSubject<Producto[]>([...this.productos]);
+  private productos: Producto[] = [];
+  // El BehaviorSubject es el que hace la magia de actualizar la pantalla automáticamente
+  private productosSubject = new BehaviorSubject<Producto[]>([]);
   productos$ = this.productosSubject.asObservable();
+
+  constructor() {
+    this.cargarDeLocalStorage();
+  }
+
+  private cargarDeLocalStorage() {
+    const data = localStorage.getItem('dunaroma_productos');
+    if (data) {
+      this.productos = JSON.parse(data);
+    } else {
+      this.productos = this.productosIniciales;
+      this.guardarEnLocalStorage();
+    }
+    this.productosSubject.next([...this.productos]);
+  }
+
+  private guardarEnLocalStorage() {
+    localStorage.setItem('dunaroma_productos', JSON.stringify(this.productos));
+  }
 
   obtenerProductos() {
     return [...this.productos];
   }
 
-  // Nuevo método: agrega producto con subida de imagen desde URL (base64 o URL de Firebase)
- async agregarProducto(producto: Producto) {
-  // Asignamos ID y guardamos
-  producto.id = this.productos.length + 1;
-  this.productos.push(producto);
-  this.productosSubject.next([...this.productos]); // notifica a InicioComponent
-}
+  agregarProducto(producto: Producto) {
+    // Generamos un ID único basado en el tiempo actual
+    producto.id = Date.now(); 
+    this.productos.push(producto);
+    this.actualizarEstado();
+  }
+
+  actualizarProducto(productoActualizado: Producto) {
+    const index = this.productos.findIndex(p => p.id === productoActualizado.id);
+    if (index !== -1) {
+      this.productos[index] = productoActualizado;
+      this.actualizarEstado();
+    }
+  }
+
   eliminarProducto(id: number) {
     this.productos = this.productos.filter(p => p.id !== id);
-    this.productosSubject.next([...this.productos]);
+    this.actualizarEstado();
   }
-  // producto.service.ts
-actualizarProducto(producto: Producto) {
-  const index = this.productos.findIndex(p => p.id === producto.id);
-  if (index > -1) {
-    this.productos[index] = producto;
-    this.productosSubject.next([...this.productos]); // <--- crucial
-  }
-}
 
+  private actualizarEstado() {
+    this.guardarEnLocalStorage();
+    this.productosSubject.next([...this.productos]); // Notifica a todos los componentes
+  }
 }
